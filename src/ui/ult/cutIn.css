@@ -1,0 +1,19 @@
+/* The lower third, so the caster's face stays clear. The slight tilt keeps the torn ends inside it. */
+.vb-cutin { position: absolute; left: 0; right: 0; top: 60%; bottom: 0; display: grid; place-items: center; animation: vb-cut-out 0.9s linear both; }
+.vb-cutin-band {
+  position: absolute; left: -80px; right: -80px; top: 50%; height: 190px; margin-top: -95px;
+  background: var(--edge); transform: rotate(-3deg);
+  clip-path: polygon(0 9%, 7% 2%, 13% 11%, 24% 0, 33% 8%, 47% 1%, 58% 10%, 71% 2%, 83% 9%, 92% 0, 100% 7%, 100% 90%, 93% 100%, 82% 91%, 70% 98%, 57% 89%, 44% 99%, 31% 92%, 19% 100%, 9% 90%, 0 97%);
+  animation: vb-slam-band 0.18s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.vb-cutin-band::after { content: ''; position: absolute; inset: 18px 0; background: var(--band); border-block: 4px solid var(--brass); }
+.vb-cutin-words { position: relative; text-align: center; color: var(--paper); transform: rotate(-3deg); animation: vb-slam-words 0.22s 0.05s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.vb-cutin-words p { margin: 0; }
+.vb-cutin-kanji { font-family: var(--display); font-weight: 400; font-size: 72px; line-height: 1; white-space: nowrap; text-shadow: 5px 5px 0 var(--ink); }
+.vb-cutin-romaji { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1.25; }
+.vb-cutin-meaning { font-size: 22px; line-height: 1.1; }
+@keyframes vb-slam-band { from { transform: rotate(-3deg) translateX(-100%); } to { transform: rotate(-3deg) translateX(0); } }
+@keyframes vb-slam-words { from { transform: rotate(-3deg) scale(1.9); opacity: 0; } to { transform: rotate(-3deg) scale(1); opacity: 1; } }
+@keyframes vb-cut-out { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+.vb-cutin.vb-frozen, .vb-cutin.vb-frozen * { animation: none; }

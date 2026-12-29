@@ -1,0 +1,63 @@
+.vb-ult { position: absolute; inset: 0; }
+.vb-ult::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 62% 68% at 50% 55%, rgb(21 16 31 / 0) 45%, rgb(21 16 31 / 0.55) 75%, rgb(21 16 31 / 0.94) 100%);
+}
+.vb-ult > * { position: absolute; }
+.vb-ult p, .vb-ult h3 { margin: 0; }
+.vb-ult-name { left: 0; right: 0; top: 18px; text-align: center; color: var(--paper); }
+.vb-ult-kanji { font-family: var(--display); font-weight: 400; font-size: 108px; line-height: 1.1; white-space: nowrap; text-shadow: 5px 5px 0 var(--ink); }
+.vb-ult-romaji { display: flex; justify-content: center; gap: 3px; font-family: var(--display); font-weight: 400; font-size: 52px; line-height: 1.2; }
+.vb .vb-ult-name .vb-ult-romaji { margin-top: 6px; }
+.vb-syllable { padding: 0 5px; background: var(--ink); border-bottom: 4px solid var(--plum); }
+.vb-syllable.vb-lit { background: var(--brass); color: var(--ink); border-color: var(--paper); transform: translateY(-4px); }
+.vb-ult-side { top: 222px; width: 324px; padding: 10px 12px 12px; background: var(--ink); color: var(--paper); border-top: 5px solid var(--brass); box-shadow: 8px 8px 0 rgb(21 16 31 / 0.45); }
+.vb-ult-left { left: 28px; }
+.vb-ult-right { right: 28px; }
+.vb-ult-side h3 { font-size: 22px; margin-bottom: 6px; }
+.vb-ult-art { background: var(--paper); }
+.vb-sign-art { display: block; width: 100%; height: auto; fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.vb-ult-hint { min-height: 52px; padding-top: 6px; font-size: 22px; line-height: 1.15; text-align: center; }
+.vb-ult-camera { position: relative; width: 300px; aspect-ratio: 4 / 3; background: var(--dusk); overflow: hidden; }
+.vb-ult-video, .vb-ult-camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.vb-ult-video { transform: scaleX(-1); }
+.vb-ult-camera-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 22px; background: var(--dusk); }
+.vb-ult-camera-note[hidden] { display: none; }
+.vb-ult-foot { left: 380px; right: 380px; bottom: 16px; display: grid; gap: 6px; padding: 10px 16px; background: var(--ink); color: var(--paper); }
+.vb-ult-bar { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 10px; font-size: 19px; }
+.vb-ult-bar[hidden] { display: none; }
+.vb-ult-track { display: block; height: 14px; background: var(--dusk); border: 2px solid var(--brass); overflow: hidden; }
+.vb-ult-fill { display: block; height: 100%; background: var(--ember); transform: scaleX(0); transform-origin: left; }
+.vb-ult-time .vb-ult-fill { background: var(--paper); }
+.vb-ult-weak .vb-ult-fill { background: var(--brass); }
+.vb-ult-sign-progress { grid-template-columns: 140px 1fr; margin-top: 8px; }
+.vb-ult-note { font-size: 19px; color: var(--ember); }
+.vb-ult-side .vb-stamp {
+  position: absolute; left: 50%; bottom: -46px; margin-left: -80px; width: 160px; text-align: center;
+  font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--paper); background: var(--red-dark);
+  border: 4px double var(--paper); transform: rotate(-9deg) scale(1.6); opacity: 0;
+}
+.vb-ult-side .vb-stamp.vb-on { opacity: 1; transform: rotate(-9deg) scale(1); animation: vb-stamp 0.22s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes vb-stamp { from { opacity: 0; transform: rotate(-20deg) scale(2.4); } to { opacity: 1; transform: rotate(-9deg) scale(1); } }
+
+/* Practice keeps a header above and the heard line below. */
+.vb-ult.vb-practising .vb-ult-name { top: 68px; }
+.vb-ult.vb-practising .vb-ult-kanji { font-size: 72px; }
+.vb-ult.vb-practising .vb-ult-romaji { font-size: 38px; }
+.vb-ult.vb-practising .vb-ult-side { top: 212px; }
+.vb-ult.vb-practising .vb-ult-foot { bottom: 122px; }
+/* Two play: all of it stands in the owner's half, and the other half shows the fight. */
+.vb-ult[data-owner]::before { right: 50%; }
+.vb-ult[data-owner='1']::before { left: 50%; right: 0; }
+.vb-ult[data-owner] .vb-ult-name { left: 0; right: 50%; top: 8px; }
+.vb-ult[data-owner] .vb-ult-kanji { font-size: 76px; }
+.vb-ult[data-owner] .vb-ult-romaji { font-size: 40px; }
+.vb .vb-ult .vb-ult-who { display: inline-block; padding: 2px 18px 4px; background: var(--ink); border-bottom: 4px solid var(--teal); font-size: 26px; font-weight: 700; }
+.vb .vb-ult[data-owner='1'] .vb-ult-who { border-bottom-color: var(--ember); }
+.vb-ult[data-owner] .vb-ult-left { left: 12px; width: 296px; }
+.vb-ult[data-owner] .vb-ult-right { right: auto; left: 316px; }
+.vb-ult[data-owner] .vb-ult-foot { left: 12px; right: calc(50% + 12px); }
+.vb-ult[data-owner='1'] .vb-ult-name { left: 50%; right: 0; }
+.vb-ult[data-owner='1'] .vb-ult-left { left: auto; right: 336px; }
+.vb-ult[data-owner='1'] .vb-ult-right { left: auto; right: 4px; }
+.vb-ult[data-owner='1'] .vb-ult-foot { left: calc(50% + 12px); right: 12px; }

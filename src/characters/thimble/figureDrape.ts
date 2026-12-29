@@ -1,0 +1,267 @@
+/**
+ * Keeps the skirt of her coat over her legs: where thigh, calf or foot would come through the cloth, the cloth is lifted onto
+ * it. Each half hangs from two chains, one over the hip and one behind; the cloth across the middle of her back lies between the
+ * two halves, and each lifts its own end of it. The way it is lifted is that of Tamsin's coat, cut to these legs.
+ */
+import { Quaternion, Vector3 } from 'three';
+import type { Bone } from 'three';
+import { clamp01, lerp } from '../../core/math';
+import { B, SIDES, sideSign } from '../bones';
+import type { Side } from '../bones';
+import type { Cover, Link } from '../springs';
+
+/** A leg as balls strung from the thigh to the toes, at rest: height, forward, radius with the air round it. */
+const LEG: readonly (readonly [bone: 'thigh' | 'shin' | 'foot' | 'toe', y: number, z: number, radius: number])[] = [
+  ['thigh', 0.83, -0.018, 0.066], ['thigh', 0.775, -0.026, 0.07], ['thigh', 0.72, -0.018, 0.07], ['thigh', 0.66, -0.008, 0.069], ['thigh', 0.6, -0.002, 0.061], ['thigh', 0.54, 0, 0.054],
+  ['shin', 0.485, 0, 0.05], ['shin', 0.43, -0.002, 0.048], ['shin', 0.375, -0.009, 0.048], ['shin', 0.32, -0.015, 0.05], ['shin', 0.265, -0.013, 0.047], ['shin', 0.205, -0.008, 0.041], ['shin', 0.145, -0.004, 0.038],
+  ['foot', 0.085, -0.01, 0.047], ['foot', 0.035, -0.03, 0.04], ['foot', 0.045, 0.045, 0.043], ['toe', 0.028, 0.105, 0.042], ['toe', 0.022, 0.14, 0.03],
+];
+/** Her seat, which goes with the hips: aside, height, forward, radius. */
+const SEAT = [0.05, 0.79, -0.047, 0.066] as const;
+/** Metres past an edge of the cloth over which a leg stops to count, so that nothing jumps. */
+const FADE = 0.07;
+/** How far the cloth reaches past its chains, metres. */
+const REACH = 0.025;
+/** Air between the cloth and what it lies on. */
+const AIR = 0.004;
+/** A second look finds what the first turn has brought under the cloth. */
+const LOOKS = 2;
+/** Metres of doubt within which a ball is still looked at. */
+const SPARE = 0.1;
+/** Never more than this in all of them, radians. */
+const MOST = 1.75;
+/** A ball nearer to the head of a link than this share of its radius would ask for a turn that is all but square. */
+const CLOSE = 0.85;
+/**
+ * The share of what is missing by which a lift grows and falls off in a step, and the most it changes, radians. It may be late
+ * by a step where a leg shoots up, but it never twitches: which ball is the nearest can change from one step to the next.
+ */
+const RISE = 0.6;
+const FALL = 0.07;
+const FASTEST = 0.2;
+/** Radians a leg may turn in a step before the lift hurries with it: thrown into a new pose, she takes the cloth along at once. */
+const STEADY = 0.4;
+
+/** Metres the cloth stands out before the flat between its chains, at least: it is round over the hip, and its folds cut in. */
+const bow = (share: number, middle: boolean): number =>
+  (share < 0 ? share * 0.45 : share > 1 ? (1 - share) * 0.2 : (middle ? 0.008 : 0.026) * Math.sin(Math.PI * share)) - 0.003;
+
+/** `seen`: where the hips saw it on the step before. */
+interface Ball { bone: Bone; local: Vector3; radius: number; now: Vector3; seen: Vector3; first: boolean }
+
+const down = new Vector3();
+const wide = new Vector3();
+const from = new Vector3();
+const out = new Vector3();
+const middle = new Vector3();
+const aside = new Vector3();
+/** How far the two links have to turn, and out of the cloth where they do. */
+const turn = { one: 0, other: 0, outOne: new Vector3(), outOther: new Vector3() };
+
+/**
+ * Notes how far the links turn so that the cloth lies over a ball: `along` them, `off` them on the outer side, at a `share` of
+ * the way from the one to the other, `width` metres apart.
+ */
+function rest(along: number, off: number, share: number, radius: number, width: number, middle: boolean): void {
+  // Past the chain behind the other stretch goes on; only over the hip does the cloth have an edge.
+  const past = share < 0 ? -share * width - (middle ? 0 : REACH) : (share - 1) * width;
+  // What lies above a link is for the link before it.
+  if (past >= FADE || along <= -FADE) return;
+  const free = radius + AIR - bow(share, middle);
+  const away = Math.hypot(along, off);
+  if (off <= -free) return;
+  const angle = Math.atan2(off, along) + Math.asin(Math.max(-1, Math.min(CLOSE, free / away)));
+  if (angle <= 0) return;
+  // Right at their heads there is no turning clear of it.
+  const hold = clamp01((away / Math.max(free, 0.02)) * 1.5 - 0.5) * Math.min(1, 1 - past / FADE) * Math.min(1, 1 + along / FADE);
+  // Both lift the cloth between them, the nearer one more, so that together they lift it just enough.
+  const near = clamp01(share);
+  const lift = (angle * hold) / ((1 - near) ** 2 + near ** 2);
+  if (middle) {
+    // From the chain behind to that of the other half, which sees to its own end.
+    if (lift * (1 - near) > turn.other) {
+      turn.other = lift * (1 - near);
+      turn.outOther.copy(out);
+    }
+    return;
+  }
+  if (lift * (1 - near) > turn.one) {
+    turn.one = lift * (1 - near);
+    turn.outOne.copy(out);
+  }
+  if (lift * near > turn.other) {
+    turn.other = lift * near;
+    turn.outOther.copy(out);
+  }
+}
+
+/** Turns a link that way. */
+function turned({ way }: Link, toward: Vector3, by: number): void {
+  if (by <= 0) return;
+  toward.addScaledVector(way, -toward.dot(way)).normalize();
+  way.multiplyScalar(Math.cos(by)).addScaledVector(toward, Math.sin(by)).normalize();
+}
+
+/** The lift of a link: the way it swings without one, and the turn it has now, about an axis as long as its angle, as the hips see it. */
+interface Lift { free: Vector3; turn: Vector3 }
+const need = new Vector3();
+/** Brings a link from its free way as far toward the one just found, clear of the legs, as the lift has come, `haste` radians more than at rest. */
+function eased({ way }: Link, { free, turn: now }: Lift, hips: Quaternion, back: Quaternion, haste: number): void {
+  need.crossVectors(free, way);
+  const sine = need.length();
+  need.multiplyScalar(sine > 1e-6 ? Math.atan2(sine, free.dot(way)) / sine : 0).applyQuaternion(back);
+  const share = need.lengthSq() > now.lengthSq() ? Math.min(1, RISE + haste) : FALL;
+  now.add(need.sub(now).multiplyScalar(share).clampLength(0, FASTEST + haste));
+  const angle = now.length();
+  way.copy(free);
+  if (angle > 1e-6) way.applyAxisAngle(need.copy(now).multiplyScalar(1 / angle).applyQuaternion(hips), angle);
+}
+
+const swing = new Quaternion();
+const mine = new Vector3();
+/** The roll that brings the way across the cloth, as the link carries it (`level`, at rest), to where the other link is (`wide`). */
+function rollOf({ hung, rest: own, still, way }: Link, level: Vector3): number {
+  mine.copy(level).applyQuaternion(swing.copy(hung).multiply(own)).applyQuaternion(swing.setFromUnitVectors(still, way));
+  mine.addScaledVector(way, -mine.dot(way));
+  from.copy(wide).addScaledVector(way, -wide.dot(way));
+  // Nothing to go by where the cloth lies along the link.
+  const sure = clamp01(mine.length() * 4 - 0.5) * clamp01((from.length() / wide.length()) * 4 - 0.5);
+  return sure * Math.atan2(down.crossVectors(mine, from).dot(way), mine.dot(from));
+}
+
+/** Where the chain behind of either half is, link by link, for the other half to look at. */
+export type Halves = Record<'L' | 'R', Link[]>;
+
+/**
+ * `beside`: the first bone of the chain of its half behind. `across`: the way there from the chain at the side, at rest, for each
+ * pair of links from the cord down.
+ */
+export function drape(beside: number, side: Side, across: readonly Vector3[], halves: Halves): Cover {
+  const s = sideSign(side);
+  const mates = halves[side === 'L' ? 'R' : 'L'];
+  const balls: Ball[] = [];
+  const [headTo, tipTo] = [new Vector3(), new Vector3()];
+  const levels = across.map((v) => v.clone().normalize());
+  const lifts = across.map((): { one: Lift; other: Lift } => ({ one: { free: new Vector3(), turn: new Vector3() }, other: { free: new Vector3(), turn: new Vector3() } }));
+  const [hips, back] = [new Quaternion(), new Quaternion()];
+  let pelvis: Bone;
+  let next = 0;
+  let haste = 0;
+  const look = (one: Link, other: Link, between: boolean): void => {
+    headTo.copy(other.head).sub(one.head);
+    tipTo.copy(headTo).addScaledVector(other.way, other.length).addScaledVector(one.way, -one.length);
+    let along0 = 0;
+    let off0 = 0;
+    let share0 = 0;
+    let radius0 = 0;
+    let inside0 = false;
+    // Balls out of reach are passed over, with more room than there is from one to the next.
+    const far = (Math.max(one.length, other.length) + SPARE) ** 2;
+    const broad = Math.max(headTo.length(), tipTo.length()) / 2 + REACH + FADE + SPARE;
+    middle.copy(one.head).addScaledVector(headTo, 0.5);
+    aside.copy(headTo).add(tipTo).normalize();
+    let alone = true;
+    for (const { now, radius, first } of balls) {
+      from.copy(now).sub(middle);
+      const c = from.dot(aside);
+      if (Math.abs(c) > broad || from.lengthSq() - c * c > far) {
+        alone = true;
+        continue;
+      }
+      // Its place on the cloth, which is wound between the two links: the share of the way across and of the way down.
+      let share = 0.5;
+      let part = 0.5;
+      for (let i = 0; i < 2; i++) {
+        from.copy(one.head).addScaledVector(headTo, share);
+        down.copy(one.way).multiplyScalar(one.length).addScaledVector(tipTo, share).addScaledVector(headTo, -share);
+        part = clamp01(down.dot(from.sub(now).negate()) / down.lengthSq());
+        wide.copy(headTo).multiplyScalar(1 - part).addScaledVector(tipTo, part);
+        from.copy(now).sub(one.head).addScaledVector(one.way, -one.length * part);
+        share = Math.max(-3, Math.min(4, from.dot(wide) / wide.lengthSq()));
+      }
+      out.crossVectors(down, wide).multiplyScalar(s).normalize();
+      const length = down.length();
+      from.copy(now).sub(one.head).addScaledVector(headTo, -share);
+      const along = from.dot(down) / length;
+      const off = from.dot(out);
+      const inside = Math.hypot(along, off) <= length;
+      if (inside) rest(along, off, share, radius, wide.length(), between);
+      // Where a leg runs out past the end of the links, the cloth rests on it just there.
+      if (!first && !alone && inside !== inside0) {
+        const da = along - along0;
+        const dn = off - off0;
+        const a = da * da + dn * dn;
+        const b = along0 * da + off0 * dn;
+        const c = along0 * along0 + off0 * off0 - length * length;
+        const t = clamp01((-b + Math.sqrt(Math.max(0, b * b - a * c)) * (inside0 ? 1 : -1)) / a);
+        rest(along0 + da * t, off0 + dn * t, lerp(share0, share, t), lerp(radius0, radius, t), wide.length(), between);
+      }
+      along0 = along;
+      off0 = off;
+      share0 = share;
+      radius0 = radius;
+      inside0 = inside;
+      alone = false;
+    }
+  };
+  return {
+    beside,
+    attach(bones) {
+      pelvis = bones[B.hips]!;
+      for (const side of SIDES) {
+        const [x, y, z, radius] = SEAT;
+        balls.push({ bone: pelvis, local: pelvis.worldToLocal(new Vector3(sideSign(side) * x, y, z)), radius, now: new Vector3(), seen: new Vector3(), first: true });
+        LEG.forEach(([part, y, z, radius], k) => {
+          const bone = bones[B[`${part}${side}`]]!;
+          const at = new Vector3(sideSign(side) * lerp(0.0865, 0.072, y / 0.83), y, z);
+          balls.push({ bone, local: bone.worldToLocal(at), radius, now: new Vector3(), seen: new Vector3(), first: k === 0 });
+        });
+      }
+    },
+    follow() {
+      next = 0;
+      back.copy(pelvis.getWorldQuaternion(hips)).invert();
+      middle.setFromMatrixPosition(pelvis.matrixWorld);
+      let most = 0;
+      let last: Bone | null = null;
+      for (const { bone, local, now, seen } of balls) {
+        // From the thigh down each hangs from the one before it, and the thigh from the hips.
+        if (bone !== last) bone.updateWorldMatrix(false, false);
+        last = bone;
+        now.copy(local).applyMatrix4(bone.matrixWorld);
+        from.copy(now).sub(middle).applyQuaternion(back);
+        most = Math.max(most, from.distanceTo(seen) / Math.max(0.3, from.length()));
+        seen.copy(from);
+      }
+      haste = Math.max(0, most - STEADY);
+    },
+    lift(one, other) {
+      const held = lifts[next]!;
+      halves[side][next] = other;
+      const mate = mates[next];
+      held.one.free.copy(one.way);
+      held.other.free.copy(other.way);
+      let oneLeft = MOST;
+      let otherLeft = MOST;
+      for (let i = 0; i < LOOKS; i++) {
+        turn.one = 0;
+        turn.other = 0;
+        look(one, other, false);
+        if (mate?.placed) look(other, mate, true);
+        const byOne = Math.min(turn.one, oneLeft);
+        const byOther = Math.min(turn.other, otherLeft);
+        if (byOne <= 0 && byOther <= 0) break;
+        turned(one, turn.outOne, byOne);
+        turned(other, turn.outOther, byOther);
+        oneLeft -= byOne;
+        otherLeft -= byOther;
+      }
+      eased(one, held.one, hips, back, haste);
+      eased(other, held.other, hips, back, haste);
+      const level = levels[next++]!;
+      wide.copy(other.head).sub(one.head).multiplyScalar(2).addScaledVector(other.way, other.length).addScaledVector(one.way, -one.length);
+      one.roll = rollOf(one, level);
+      other.roll = rollOf(other, level);
+    },
+  };
+}

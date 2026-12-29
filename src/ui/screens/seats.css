@@ -1,0 +1,13 @@
+.vb-seats .vb-banner { left: 50%; top: 14px; transform: translateX(-50%); white-space: nowrap; font-size: 28px; }
+.vb-seat-row { left: 0; right: 0; top: 82px; display: flex; justify-content: center; gap: 64px; }
+.vb-seat { width: 480px; display: grid; gap: 8px; align-content: start; padding: 12px 18px 14px; border-top-color: var(--teal); transition: box-shadow 0.1s; }
+.vb-seat[data-who='1'] { border-top-color: var(--ember); }
+.vb-seat h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; }
+/* A button has gone down on this player's controller. */
+.vb-seat.vb-live { box-shadow: 0 0 0 5px var(--paper), 10px 10px 0 rgb(21 16 31 / 0.45); background: var(--dusk); }
+.vb .vb-btn.vb-seat-device { display: flex; justify-content: space-between; gap: 10px; padding-inline: 14px 24px; }
+.vb-seat .vb-controls { margin-top: 0; font-size: 19px; }
+.vb-seat .vb-controls th, .vb-seat .vb-controls td { padding-block: 1px; }
+.vb-seat .vb-controls td { text-align: right; }
+.vb .vb-seats .vb-hint { left: 0; right: 0; bottom: 88px; text-align: center; text-shadow: 0 0 6px var(--ink), 0 0 2px var(--ink); }
+.vb-seat-foot { left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 24px; pointer-events: auto; }

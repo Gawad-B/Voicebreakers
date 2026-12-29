@@ -1,0 +1,18 @@
+.vb-mode .vb-banner { left: 50%; top: 16px; transform: translateX(-50%); white-space: nowrap; font-size: 28px; }
+.vb-against { left: 0; right: 0; top: 82px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.vb-against .vb-btn { pointer-events: auto; }
+.vb-against-name { padding: 6px 16px 8px; background: var(--ink); font-size: 24px; font-weight: 700; }
+.vb-modes { left: 0; right: 0; bottom: 84px; display: flex; justify-content: center; gap: 48px; }
+.vb .vb-btn.vb-mode-plate {
+  pointer-events: auto; display: grid; justify-items: center; align-content: start; gap: 10px; width: 380px; padding: 22px 24px 26px 20px; text-align: center;
+  border-bottom: 6px solid var(--brass); clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+}
+.vb-mode-plate .vb-badge-box { width: 168px; }
+.vb-mode-name { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.15; }
+/* Two lines for both, so that the plates match. */
+.vb-mode-about { min-height: 2.4em; max-width: 270px; font-size: 22px; font-weight: 600; }
+.vb .vb-btn.vb-mode-plate:hover { transform: translateY(-4px); }
+/* As every focused button, only lifted higher. */
+.vb .vb-btn.vb-mode-plate:focus { transform: translateY(-8px); border-bottom-color: var(--paper); }
+.vb .vb-btn.vb-mode-plate:active { transform: translateY(0); }
+.vb-mode-back { left: 24px; bottom: 22px; pointer-events: auto; }

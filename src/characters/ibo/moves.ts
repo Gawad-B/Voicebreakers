@@ -1,0 +1,116 @@
+/** Ibo's blows on his feet. Everything starts in the hips and the heavy forearms arrive late. */
+import type { FighterStyle } from '../style';
+import { strikeKeys } from '../style';
+import { BIG_MOVES } from './bigMoves';
+import { FIST_R, IBO_STANCE as R, iboPose as P, PALM_L, PALM_R } from './stance';
+
+export const IBO_MOVES: FighterStyle['moves'] = {
+  // A forehand push of the right palm at chest height, the elbow never straight.
+  light1: (def) => strikeKeys(def, R, {
+    wind: P({ ...PALM_R, hip: [0, -0.15, -0.12], hipRot: [0.08, -0.25, 0], spine: [0.18, -0.4, 0], head: [-0.15, 0.55, 0],
+      handR: [-0.56, 1.02, -0.02], elbowR: [-0.7, -0.2, -1], handL: [0.4, 1.05, 0.5] }),
+    strike: P({ ...PALM_R, hip: [0, -0.17, 0.24], hipRot: [0.14, 0.4, 0], spine: [0.2, 0.32, 0], head: [-0.25, -0.65, 0],
+      handR: [-0.08, 1.24, 1.04], elbowR: [-1, -0.7, -0.1], handL: [0.66, 1.12, 0.12], elbowL: [1, -0.2, -0.6] }),
+    through: P({ ...PALM_R, hip: [0, -0.18, 0.26], hipRot: [0.15, 0.46, 0], spine: [0.22, 0.38, 0], head: [-0.25, -0.75, 0],
+      handR: [-0.02, 1.22, 1.06], elbowR: [-1, -0.7, -0.1], handL: [0.7, 1.15, 0.08], elbowL: [1, -0.2, -0.6] }),
+    follow: P({ ...PALM_R, hip: [0, -0.16, 0.14], hipRot: [0.12, 0.3, 0], spine: [0.22, 0.25, 0], head: [-0.2, -0.45, 0],
+      handR: [-0.2, 1.08, 0.72], handL: [0.66, 1.14, 0.12], elbowL: [1, -0.2, -0.6] }),
+  }),
+  // The back of the left forearm, swung across from outside to in.
+  light2: (def) => strikeKeys(def, R, {
+    wind: P({ hip: [0.04, -0.15, -0.06], hipRot: [0.1, 0.45, 0], spine: [0.15, 0.5, 0], head: [-0.15, -0.85, 0],
+      handL: [0.78, 1.26, 0.04], elbowL: [0.7, -0.2, -1], fingerL: [0.5, 0.6, 0.5], thumbL: [0, 0, -1], curlL: [0.95, 0.9, -1],
+      handR: [-0.4, 1.0, 0.45] }),
+    strike: P({ hip: [-0.05, -0.17, 0.2], hipRot: [0.16, -0.3, 0], spine: [0.22, -0.35, 0], head: [-0.25, 0.6, 0],
+      handL: [-0.08, 1.28, 0.86], elbowL: [1, 0, 0.45], fingerL: [-1, 0.25, 0.2], thumbL: [0, 0, -1], curlL: [0.95, 0.9, -1],
+      handR: [-0.64, 1.02, 0.14], elbowR: [-1, 0, -0.6] }),
+    through: P({ hip: [-0.08, -0.19, 0.18], hipRot: [0.18, -0.5, 0], spine: [0.24, -0.45, 0], head: [-0.25, 0.9, 0],
+      handL: [-0.42, 1.2, 0.84], elbowL: [1, 0, 0.5], fingerL: [-1, 0, -0.1], thumbL: [0, 0, -1], curlL: [0.95, 0.9, -1],
+      handR: [-0.67, 1.0, 0.06], elbowR: [-1, 0, -0.6] }),
+    follow: P({ hip: [-0.05, -0.2, 0.1], hipRot: [0.18, -0.35, 0], spine: [0.26, -0.35, 0], head: [-0.2, 0.65, 0],
+      handL: [-0.3, 1.06, 0.7], elbowL: [1, -0.2, 0.2], handR: [-0.62, 0.98, 0.12] }),
+  }),
+  // Both palms scoop low and heave up.
+  light3: (def) => strikeKeys(def, R, {
+    wind: P({ hip: [0, -0.28, -0.12], hipRot: [0.3, 0, 0], spine: [0.38, 0, 0], head: [-0.6, 0, 0],
+      handL: [0.52, 0.72, 0.12], elbowL: [1, 0.2, -0.8], fingerL: [0, -1, 0.1], thumbL: [1, 0, 0], curlL: [0.3, 0.2, 0.2],
+      handR: [-0.52, 0.72, 0.12], elbowR: [-1, 0.2, -0.8], fingerR: [0, -1, 0.1], thumbR: [-1, 0, 0], curlR: [0.3, 0.2, 0.2],
+      footL: [0.34, 0.1, 0.12], footR: [-0.34, 0.1, -0.08] }),
+    via: P({ hip: [0, -0.28, 0.08], hipRot: [0.26, 0, 0], spine: [0.28, 0, 0], head: [-0.5, 0, 0],
+      handL: [0.3, 0.72, 0.68], elbowL: [1, -0.3, -0.2], fingerL: [0, -0.3, 1], thumbL: [1, 0, 0],
+      handR: [-0.3, 0.72, 0.68], elbowR: [-1, -0.3, -0.2], fingerR: [0, -0.3, 1], thumbR: [-1, 0, 0],
+      footL: [0.34, 0.1, 0.12], footR: [-0.34, 0.1, -0.08] }),
+    strike: P({ hip: [0, -0.1, 0.24], hipRot: [0.02, 0, 0], spine: [0, 0, 0], head: [-0.3, 0, 0],
+      handL: [0.24, 1.3, 0.94], elbowL: [1, -1, 0], fingerL: [0, 0.35, 1], thumbL: [1, 0, 0], curlL: [0.15, 0.1, 0.2],
+      handR: [-0.24, 1.3, 0.94], elbowR: [-1, -1, 0], fingerR: [0, 0.35, 1], thumbR: [-1, 0, 0], curlR: [0.15, 0.1, 0.2],
+      footL: [0.34, 0.1, 0.12], footR: [-0.34, 0.1, -0.08] }),
+    through: P({ hip: [0, -0.02, 0.2], hipRot: [-0.08, 0, 0], spine: [-0.2, 0, 0], head: [-0.4, 0, 0],
+      handL: [0.3, 2.02, 0.3], elbowL: [1, -0.4, 0.2], fingerL: [0, 1, 0.2], thumbL: [1, 0, 0], curlL: [0.15, 0.1, 0.2],
+      handR: [-0.3, 2.02, 0.3], elbowR: [-1, -0.4, 0.2], fingerR: [0, 1, 0.2], thumbR: [-1, 0, 0], curlR: [0.15, 0.1, 0.2],
+      footL: [0.34, 0.1, 0.12], footR: [-0.34, 0.1, -0.08] }),
+    follow: P({ hip: [0, 0, 0.14], hipRot: [-0.1, 0, 0], spine: [-0.26, 0, 0], head: [-0.4, 0, 0],
+      handL: [0.38, 2.04, 0.1], elbowL: [1, -0.2, 0.3], fingerL: [0.1, 1, -0.1], thumbL: [1, 0, 0],
+      handR: [-0.38, 2.04, 0.1], elbowR: [-1, -0.2, 0.3], fingerR: [-0.1, 1, -0.1], thumbR: [-1, 0, 0],
+      footL: [0.34, 0.1, 0.12], footR: [-0.34, 0.1, -0.08] }),
+  }),
+  // The right forearm comes down across from the shoulder, like an axe into a log.
+  heavy1: (def) => strikeKeys(def, R, {
+    wind: P({ ...FIST_R, hip: [-0.06, -0.08, -0.14], hipRot: [-0.06, -0.4, 0], spine: [-0.18, -0.5, 0.12], head: [0.05, 0.85, 0],
+      handR: [-0.56, 1.9, -0.18], elbowR: [-1, 0.2, 0.2], handL: [0.36, 1.2, 0.62], elbowL: [1, -0.6, 0] }),
+    via: P({ ...FIST_R, hip: [-0.02, -0.08, 0.04], hipRot: [0, -0.05, 0], spine: [-0.06, -0.1, 0.05], head: [-0.1, 0.1, 0],
+      handR: [-0.42, 1.95, 0.42], elbowR: [-1, 0.3, 0], handL: [0.55, 1.2, 0.4], elbowL: [1, -0.4, -0.3] }),
+    strike: P({ ...FIST_R, hip: [0.02, -0.2, 0.22], hipRot: [0.2, 0.4, 0], spine: [0.26, 0.32, -0.1], head: [-0.3, -0.65, 0],
+      handR: [-0.08, 1.26, 0.98], elbowR: [-1, 0.35, 0], handL: [0.68, 1.1, 0.06], elbowL: [1, 0, -0.7] }),
+    through: P({ ...FIST_R, hip: [0.08, -0.26, 0.2], hipRot: [0.34, 0.55, 0], spine: [0.42, 0.45, -0.16], head: [-0.4, -0.9, 0],
+      handR: [0.28, 0.74, 0.68], elbowR: [-1, 0.2, 0.2], handL: [0.7, 1.14, 0.04], elbowL: [1, 0, -0.7] }),
+    follow: P({ ...FIST_R, hip: [0.08, -0.27, 0.14], hipRot: [0.34, 0.55, 0], spine: [0.42, 0.45, -0.16], head: [-0.35, -0.9, 0],
+      handR: [0.2, 0.74, 0.64], elbowR: [-1, 0.2, 0.3], handL: [0.72, 1.14, 0.02], elbowL: [1, 0, -0.7] }),
+  }),
+  // A left hook at rib height, the palm open; at its end the fingers press the seed in.
+  heavy2: (def) => strikeKeys(def, R, {
+    wind: P({ hip: [0.08, -0.2, -0.06], hipRot: [0.14, 0.6, 0], spine: [0.2, 0.6, -0.1], head: [-0.15, -1.1, 0],
+      handL: [0.88, 1.14, -0.16], elbowL: [0.5, 0.5, -1], fingerL: [0.3, 0, 1], thumbL: [0, 1, 0], curlL: [0.1, 0.05, 0.1],
+      handR: [-0.44, 1.08, 0.6], footL: [0.32, 0.1, 0.04] }),
+    via: P({ hip: [0.04, -0.23, 0.1], hipRot: [0.16, 0.15, 0], spine: [0.22, 0.1, 0], head: [-0.25, -0.25, 0],
+      handL: [0.72, 1.0, 0.72], elbowL: [1, 0.7, 0], fingerL: [-0.6, 0, 1], thumbL: [0, 1, 0], curlL: [0.1, 0.05, 0.1],
+      handR: [-0.58, 1.04, 0.42] }),
+    strike: P({ hip: [-0.04, -0.25, 0.26], hipRot: [0.3, -0.25, 0.08], spine: [0.34, -0.35, 0.14], head: [-0.5, 0.5, -0.1],
+      handL: [0.02, 0.94, 1.02], elbowL: [1, 0.9, 0.2], fingerL: [-1, 0, 0.3], thumbL: [0, 1, 0], curlL: [0.05, 0, 0.05],
+      handR: [-0.66, 0.92, 0.2], elbowR: [-1, 0, -0.6] }),
+    through: P({ hip: [-0.07, -0.26, 0.24], hipRot: [0.3, -0.45, 0.08], spine: [0.36, -0.45, 0.14], head: [-0.45, 0.8, -0.1],
+      handL: [-0.32, 0.94, 0.86], elbowL: [1, 0.9, 0.4], fingerL: [-0.9, -0.3, -0.3], thumbL: [0, 1, 0], curlL: [0.95, 0.9, -1],
+      handR: [-0.66, 0.8, 0.2], elbowR: [-1, 0, -0.6] }),
+    follow: P({ hip: [-0.05, -0.25, 0.14], hipRot: [0.2, -0.4, 0], spine: [0.28, -0.4, 0.08], head: [-0.25, 0.75, 0],
+      handL: [-0.26, 0.94, 0.76], elbowL: [1, 0.6, 0.3], fingerL: [-0.8, -0.3, -0.2], thumbL: [0, 1, 0], curlL: [0.95, 0.9, -1],
+      handR: [-0.64, 0.8, 0.24], elbowR: [-1, 0, -0.6] }),
+  }),
+  // A deep bend, then the right arm comes up off the floor as if a stump came with it.
+  heavy3: (def) => strikeKeys(def, R, {
+    wind: P({ ...FIST_R, hip: [-0.08, -0.34, -0.08], hipRot: [0.26, -0.25, 0], spine: [0.66, -0.2, 0.12], head: [-0.75, 0.4, 0],
+      handR: [-0.68, 0.44, 0.32], elbowR: [-1, 0.2, -0.3], handL: [0.6, 0.8, 0.3], elbowL: [1, 0, -0.3], fingerL: [-0.2, -1, 0.3],
+      curlL: [0.3, 0.2, 0.2], footL: [0.36, 0.1, 0.1], footR: [-0.34, 0.1, -0.06] }),
+    via: P({ ...FIST_R, hip: [-0.05, -0.31, 0.08], hipRot: [0.22, -0.05, 0], spine: [0.48, 0, 0.06], head: [-0.6, 0, 0],
+      handR: [-0.62, 0.72, 0.66], elbowR: [-1, -0.2, 0], handL: [0.6, 0.85, 0.2], elbowL: [1, 0, -0.5],
+      footL: [0.36, 0.1, 0.1], footR: [-0.34, 0.1, -0.06] }),
+    strike: P({ ...FIST_R, hip: [0, -0.1, 0.22], hipRot: [0.02, 0.3, 0], spine: [-0.1, 0.3, 0], head: [-0.25, -0.5, 0],
+      handR: [-0.14, 1.36, 0.92], elbowR: [-1, -0.7, 0], handL: [0.66, 0.92, -0.05], elbowL: [1, 0, -0.8],
+      footL: [0.34, 0.1, 0.1], footR: [-0.32, 0.1, -0.06] }),
+    through: P({ ...FIST_R, hip: [0, -0.02, 0.18], hipRot: [-0.12, 0.45, 0], spine: [-0.26, 0.4, -0.05], head: [-0.35, -0.7, 0],
+      handR: [-0.26, 2.0, 0.46], elbowR: [-1, -0.2, 0.2], handL: [0.68, 0.9, -0.1], elbowL: [1, 0, -0.8],
+      footL: [0.34, 0.1, 0.1], footR: [-0.32, 0.1, -0.06] }),
+    follow: P({ ...FIST_R, hip: [0, -0.02, 0.1], hipRot: [-0.16, 0.45, 0], spine: [-0.32, 0.4, -0.05], head: [-0.35, -0.7, 0],
+      handR: [-0.36, 2.1, 0.08], elbowR: [-1, 0, 0.3], handL: [0.66, 0.95, -0.08], elbowL: [1, 0, -0.8],
+      footL: [0.34, 0.1, 0.1], footR: [-0.32, 0.1, -0.06] }),
+  }),
+  // One flat palm sent forward, slow and certain.
+  ultOpener: (def) => strikeKeys(def, R, {
+    wind: P({ ...PALM_R, hip: [0, -0.18, -0.14], hipRot: [0.06, -0.3, 0], spine: [0.14, -0.35, 0], head: [-0.1, 0.55, 0],
+      handR: [-0.52, 1.22, -0.06], elbowR: [-0.8, -0.3, -1], handL: [0.58, 1.05, 0.44] }),
+    strike: P({ ...PALM_R, hip: [0, -0.2, 0.3], hipRot: [0.18, 0.5, 0], spine: [0.22, 0.35, 0], head: [-0.3, -0.75, 0],
+      handR: [-0.08, 1.34, 1.16], elbowR: [-1, -0.5, 0], handL: [0.7, 1.02, -0.04], elbowL: [1, 0, -0.7],
+      footL: [0.3, 0.1, 0.46], footR: [-0.3, 0.1, -0.18] }),
+    follow: P({ ...PALM_L, ...PALM_R, hip: [0, -0.18, 0.22], hipRot: [0.16, 0.4, 0], spine: [0.22, 0.3, 0], head: [-0.25, -0.65, 0],
+      handR: [-0.12, 1.3, 0.96], handL: [0.55, 0.95, 0.05], footL: [0.3, 0.1, 0.42], footR: [-0.3, 0.1, -0.16] }),
+  }),
+  ...BIG_MOVES,
+};

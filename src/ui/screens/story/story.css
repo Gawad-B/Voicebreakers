@@ -1,0 +1,79 @@
+/* The story is quieter than the menus: the same plates and faces, greyer. */
+.vb .vb-story { --ink: #17151d; --dusk: #2e2b38; --brass: #b9ad93; --paper: #ece8df; --mist: #bcb8c6; --plum: #6d6878; }
+/* Buttons take their colours anew, or they would keep the menus'. */
+.vb .vb-story .vb-btn:focus, .vb .vb-story .vb-frame:focus { outline: 5px solid var(--paper); outline-offset: 2px; }
+.vb-story h3 { color: var(--paper); }
+
+.vb .vb-wall { background: rgb(23 21 29 / 0.92); pointer-events: auto; }
+.vb-wall-hung { inset: 0; }
+.vb-wall-hung > * { position: absolute; }
+.vb-wall .vb-banner { left: 50%; top: 14px; transform: translateX(-50%); white-space: nowrap; font-size: 28px; }
+.vb-wall-row { left: 0; right: 0; top: 80px; display: flex; justify-content: center; gap: 22px; }
+.vb-wall-row + .vb-wall-row { top: 362px; }
+.vb .vb-frame {
+  pointer-events: auto; display: grid; justify-items: center; align-content: start; gap: 2px; width: 224px; height: 264px; padding: 10px 6px;
+  border: 0; cursor: pointer; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 20px; line-height: 1.15;
+}
+.vb-frame-picture { display: grid; place-items: center; width: 156px; height: 186px; margin-bottom: 4px; border: 8px solid var(--brass); background: var(--dusk); box-shadow: inset 0 0 18px rgb(0 0 0 / 0.55); }
+.vb-frame-picture .vb-badge-box { width: 128px; filter: saturate(0.45); }
+.vb-frame-picture .vb-badge-mark text { font-family: var(--display); }
+.vb-frame-number { color: var(--mist); }
+.vb-frame-title { font-size: 23px; }
+.vb .vb-frame:hover:not(:disabled) { transform: translateY(-3px); }
+.vb .vb-frame:disabled { cursor: default; color: var(--mist); }
+.vb-frame:disabled .vb-frame-picture { border-color: var(--dusk); background: #0b0a0f; }
+.vb-story-back { left: 24px; bottom: 22px; }
+.vb-wall-seen { right: 24px; bottom: 26px; font-size: 20px; color: var(--mist); }
+.vb .vb-story .vb-battle { background: rgb(11 10 15 / 0.7); }
+.vb .vb-story .vb-battle-panel { left: 410px; right: auto; top: 220px; width: 460px; }
+
+.vb-talk-behind { inset: 0; }
+.vb-talk-behind > * { position: absolute; }
+.vb .vb-talk-next { inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; color: var(--paper); font-weight: 600; text-align: left; }
+.vb .vb-talk-next:focus { outline: none; }
+.vb-talk-box { position: absolute; left: 140px; right: 140px; bottom: 32px; display: grid; align-content: start; gap: 6px; height: 188px; padding: 14px 30px 16px; background: rgb(23 21 29 / 0.93); border-top: 4px solid var(--plum); }
+.vb-talk-next:focus .vb-talk-box { border-top-color: var(--paper); }
+.vb-talk-name { display: block; font-size: 24px; font-weight: 700; color: var(--brass); }
+.vb-talk-text { display: block; font-size: 30px; line-height: 1.25; }
+.vb-talk-coming { visibility: hidden; }
+/* Told: nobody's, in the middle. */
+.vb-talk[data-voice='told'] .vb-talk-box { align-content: center; text-align: center; color: var(--mist); border-top-color: transparent; }
+/* The fog has no face and no name plate of a person: it spreads. */
+.vb-talk[data-voice='fog'] .vb-talk-box { align-content: center; text-align: center; background: rgb(62 61 70 / 0.95); border-top: 0; box-shadow: 0 0 46px 24px rgb(62 61 70 / 0.8); }
+.vb-talk[data-voice='fog'] .vb-talk-name { color: var(--paper); font-weight: 600; letter-spacing: 0.45em; }
+.vb-talk[data-voice='fog'] .vb-talk-text { letter-spacing: 0.08em; text-shadow: 0 0 9px rgb(236 232 223 / 0.55); }
+.vb .vb-talk-menu { right: 24px; top: 20px; font-size: 22px; }
+
+.vb-card-story, .vb-ending, .vb-lost { background: rgb(23 21 29 / 0.72); pointer-events: auto; }
+.vb .vb-story .vb-story-plate { left: 340px; top: 190px; width: 600px; display: grid; justify-items: center; gap: 18px; padding: 30px 34px 34px; text-align: center; }
+.vb-story-plate h2 { font-size: 36px; line-height: 1.25; text-wrap: balance; }
+.vb-story-over { font-size: 26px; color: var(--mist); }
+
+.vb .vb-choice-story { background: rgb(23 21 29 / 0.9); pointer-events: auto; }
+.vb-choice-story > * { left: 50%; transform: translateX(-50%); }
+.vb-choice-story .vb-banner { top: 50px; white-space: nowrap; font-size: 30px; }
+.vb-words { top: 160px; display: flex; gap: 40px; }
+.vb .vb-btn.vb-word { pointer-events: auto; display: grid; justify-items: center; gap: 14px; width: 500px; padding: 34px 24px; border-left: 0; clip-path: none; text-align: center; }
+.vb-word-name { font-family: var(--display); font-weight: 400; font-size: 72px; line-height: 1.1; }
+.vb-word-means { font-size: 28px; }
+.vb .vb-btn.vb-word:hover { transform: translateY(-4px); }
+.vb .vb-btn.vb-word:focus { transform: none; }
+.vb .vb-choice-story .vb-btn.vb-heard-word { background: var(--paper); color: var(--ink); box-shadow: 0 0 34px 10px rgb(236 232 223 / 0.6); }
+.vb-silence-means { top: 448px; font-size: 26px; color: var(--mist); white-space: nowrap; }
+/* Placed without a transform: that one is the line's own, to empty by. */
+.vb-choice-story > .vb-fog-line { left: 320px; transform: none; }
+.vb-fog-line { top: 498px; width: 640px; height: 6px; background: var(--mist); }
+.vb .vb-btn.vb-silence { pointer-events: auto; top: 534px; }
+.vb .vb-btn.vb-silence:hover, .vb .vb-btn.vb-silence:focus { transform: translateX(-50%); }
+
+.vb-memories { position: absolute; left: 24px; top: 190px; }
+.vb-memories-box { width: 400px; padding: 10px 18px 14px; background: rgb(23 21 29 / 0.9); border-left: 6px solid var(--plum); }
+.vb-memories-head { font-size: 20px; color: var(--mist); margin-bottom: 4px !important; }
+.vb-memories ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.vb-memories li { font-size: 22px; line-height: 1.15; }
+.vb-memories li span { position: relative; }
+.vb-memories li.vb-gone { color: var(--mist); }
+/* One line through the whole entry, also where it takes two lines. */
+.vb-memories li.vb-gone span { text-decoration: line-through; text-decoration-thickness: 2px; }
+.vb-memories li.vb-now span { animation: vb-cross 0.8s 0.6s both; }
+@keyframes vb-cross { from { text-decoration-color: transparent; color: var(--paper); } to { text-decoration-color: currentColor; } }

@@ -1,0 +1,55 @@
+import { CHASE, combo, HAMMER, move, OPENER, ROUTES, SLAM, SPLAT, type Entry } from './make';
+
+export const JUNO: Entry = {
+  def: {
+  id: 'juno',
+  name: 'Juno Kettle',
+  title: 'Steam Boxer',
+  maxHp: 1100,
+  runSpeed: 6.4,
+  routes: ROUTES,
+  hotRoutes: { light3: { heavy: 'blast' }, light4: { heavy: 'blast' } },
+  combos: [
+    combo('Door Knocker', 'light light heavy'),
+    combo('Full Boil', 'light light light light jump light light light heavy'),
+    combo('Pile Driver', 'light light light heavy jump light light heavy'),
+    combo('Pressure Cooker', 'heavy heavy heavy jump light heavy light light'),
+    combo('Express', 'special dash light light light light', 'wall'),
+    combo('Boil Over', 'heavy heavy light heavy', 'hot'),
+  ],
+  moves: {
+    light1: move(6, 3, 15, 17, 18, 1.9, 55, 0.9, 1.2, 0, 'light', 4, 11),
+    light2: move(7, 3, 20, 21, 24, 2, 55, 1, 1.5, 0, 'light', 4, 12),
+    light3: move(9, 4, 21, 28, 25, 2, 80, 0.9, 3, 0, 'heavy', 4, 14),
+    light4: move(13, 5, 28, 42, 40, 2.1, 55, 1.2, 2, 9, 'launch', 5, 19, CHASE),
+    heavy1: move(11, 4, 22, 36, 24, 2, 55, 1.2, 2, 0, 'heavy', 4, 17),
+    heavy2: move(12, 4, 24, 40, 27, 2.1, 60, 1.3, 2.5, 0, 'heavy', 4, 18),
+    heavy3: move(15, 5, 30, 52, 40, 2.2, 55, 1.4, 2, 11, 'launch', 5, 21, CHASE),
+    smash: move(13, 5, 28, 56, 40, 2.2, 50, 1.5, 12, 4, 'launch', 5, 19, SPLAT),
+    hammer: move(14, 4, 28, 56, 40, 2, 60, 1.1, 1.5, 0, 'launch', 5, 22, HAMMER),
+    blast: move(12, 6, 30, 51, 44, 4, 180, 0, 10, 6, 'launch', 5, undefined, SPLAT),
+    air1: move(5, 3, 11, 20, 20, 1.9, 80, 0.6, 1, 0, 'light', 3, 9),
+    air2: move(6, 3, 12, 22, 20, 1.9, 80, 0.6, 1, 0, 'light', 3, 10),
+    air3: move(7, 4, 14, 26, 22, 2, 80, 0.6, 1, 0, 'heavy', 3, 12),
+    slam: move(9, 10, 20, 50, 28, 2, 80, 0, 3, -14, 'heavy', 4, undefined, SLAM),
+    dash: move(8, 6, 20, 33, 26, 2.2, 55, 2.5, 4, 0, 'heavy', 4, 16),
+    dashHeavy: move(12, 5, 26, 50, 36, 2.3, 50, 3, 3, 0, 'heavy', 5, 20),
+    special: move(12, 18, 24, 66, 44, 2.2, 45, 6, 10, 4, 'launch', 4, 31, SPLAT),
+    ultOpener: OPENER,
+  },
+  gauge: 'heat',
+  parry: 'vent',
+  throwsWeapon: false,
+  strikes: 'fist',
+  ultRomaji: 'Maguma',
+  ultKanji: 'マグマ',
+  ultMeaning: 'Magma',
+  },
+  // She swings from 3 m, lunging in.
+  style: { far: 1.5, close: 0, poke: 3, specialFrom: 4, specialTo: 6.5, rush: 0.02 },
+  levels: {
+    // Juno has to get inside a long weapon, so she leans on her combos more.
+    normal: { comboShare: 0.75, guard: 0.4, lostGuard: 0.5, slip: 0.17 },
+    hard: { comboShare: 0.9, restMax: 90 },
+  },
+};

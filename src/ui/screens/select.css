@@ -1,0 +1,56 @@
+.vb-select .vb-banner { left: 50%; top: 16px; transform: translateX(-50%); white-space: nowrap; font-size: 28px; }
+
+.vb-roster { left: 24px; top: 78px; width: 402px; display: grid; gap: 10px; }
+.vb-roster-head { display: grid; height: 56px; }
+.vb-roster-head p { align-self: stretch; display: grid; align-items: center; padding: 0 18px; font-size: 24px; font-weight: 700; background: var(--paper); color: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.vb .vb-surprise { display: flex; align-items: baseline; gap: 14px; height: 56px; font-size: 30px; }
+.vb-surprise small { font-size: 19px; font-weight: 600; opacity: 0.85; }
+
+.vb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vb-grid-row { display: contents; }
+.vb .vb-card {
+  pointer-events: auto; position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; height: 150px; padding: 6px;
+  border: 0; border-bottom: 5px solid var(--brass); cursor: pointer; background: var(--ink); color: var(--paper);
+  font-size: 20px; font-weight: 700; line-height: 1.1; box-shadow: 6px 6px 0 rgb(21 16 31 / 0.45); transition: transform 0.12s;
+}
+.vb-card .vb-badge-box { width: 104px; }
+.vb-card-name { white-space: nowrap; }
+.vb-card-title { display: none; }
+/* Few fighters: tall banners, so that the column stays full. */
+.vb-select[data-count='few'] .vb-grid { grid-template-columns: repeat(var(--columns), 1fr); }
+.vb-select[data-count='few'] .vb-card { height: 320px; gap: 12px; font-size: 26px; }
+.vb-select[data-count='few'] .vb-card .vb-badge-box { width: 168px; }
+.vb-select[data-count='few'] .vb-card-title { display: block; font-size: 19px; font-weight: 600; color: var(--brass); }
+.vb-badge-box { display: block; }
+.vb-badge { display: block; width: 100%; height: auto; }
+.vb-badge-rim { fill: none; stroke: var(--brass); stroke-width: 3; }
+.vb-badge-mark { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.vb .vb-card:hover { transform: translateY(-3px); }
+.vb .vb-card[aria-pressed='true'] { background: var(--paper); color: var(--ink); border-bottom-color: var(--plum); }
+.vb .vb-card[aria-pressed='true'] .vb-card-title { color: var(--plum); }
+.vb .vb-card:focus { outline: 6px solid var(--brass); outline-offset: 2px; transform: translateY(-5px); }
+.vb .vb-card[aria-disabled='true'] { cursor: default; transform: none; background: var(--dusk); color: var(--paper); border-bottom-color: var(--plum); }
+.vb-card[aria-disabled='true'] .vb-badge-box { filter: grayscale(1) brightness(0.55); }
+.vb-card-taken { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-10deg); padding: 1px 12px 3px; font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--paper); background: var(--red-dark); border: 3px double var(--paper); }
+
+.vb-select .vb-detail { right: 24px; top: 78px; width: 390px; display: grid; gap: 8px; padding: 14px 18px 16px; }
+.vb-detail h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.15; }
+.vb-detail-title { font-size: 22px; color: var(--brass); margin-top: -6px !important; }
+.vb-detail-style { font-size: 23px; }
+.vb-detail-rule { padding: 6px 10px 8px; font-size: 20px; line-height: 1.15; background: var(--dusk); border-left: 6px solid var(--fighter, var(--brass)); }
+.vb-detail-rule strong { display: block; color: var(--brass); }
+.vb-detail-stats { display: grid; gap: 3px; }
+.vb-detail-ult { display: flex; align-items: center; gap: 12px; padding-top: 10px; border-top: 2px solid var(--plum); }
+.vb-detail-sign { width: 126px; flex: none; background: var(--paper); }
+.vb-detail-sign .vb-sign-art { stroke-width: 6; }
+.vb-detail-ult > div > span { display: block; }
+.vb-detail-kanji { font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1.15; white-space: nowrap; }
+.vb-detail-romaji { font-size: 27px; line-height: 1.15; }
+.vb-detail-signname { font-size: 19px; color: var(--brass); }
+.vb-detail-others { display: flex; flex-wrap: wrap; gap: 8px; }
+.vb-detail-others .vb-badge-box { width: 80px; }
+
+.vb-looking { left: 50%; bottom: 92px; transform: translateX(-50%); padding: 3px 26px 5px 18px; font-size: 26px; font-weight: 700; white-space: nowrap; background: var(--ink); border-bottom: 5px solid var(--fighter, var(--brass)); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.vb-select-foot { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 10px; }
+.vb-select-foot > .vb-forward { min-width: 190px; margin-left: 12px; }
+.vb-select .vb-hint { left: 50%; top: 68px; transform: translateX(-50%); padding: 2px 14px 4px; font-size: 19px; background: var(--ink); white-space: nowrap; }

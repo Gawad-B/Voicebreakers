@@ -1,0 +1,23 @@
+.vb-calls { position: absolute; left: 0; right: 0; top: 184px; display: flex; justify-content: center; }
+.vb-call {
+  padding: 6px 56px 10px; font-family: var(--display); font-weight: 400; font-size: 64px; color: var(--paper); background: var(--ink);
+  border-block: 6px solid var(--brass); clip-path: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+  white-space: nowrap; animation: vb-call 1s ease-out both;
+}
+.vb-call span { display: block; text-align: center; }
+.vb-call.vb-high { align-self: flex-start; margin-top: -60px; padding: 2px 44px 6px; font-size: 44px; }
+.vb-call .vb-call-sub { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; line-height: 1; }
+/* Right under the clock and over the fighters' heads: the wind-up it warns of has to stay in view. */
+.vb-call.vb-warn {
+  position: absolute; top: -60px; padding: 4px 40px 6px; font-size: 40px; background: var(--red-dark); border-block-width: 4px;
+  animation: vb-warn 0.15s ease-out both;
+}
+.vb-warn .vb-call-sub { font-size: 24px; }
+.vb-call.vb-frozen { animation: none; }
+@keyframes vb-warn { from { opacity: 0; transform: scale(1.7); } }
+@keyframes vb-call {
+  0% { opacity: 0; transform: scale(1.7); }
+  12% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateX(40px); }
+}

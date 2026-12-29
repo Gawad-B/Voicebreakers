@@ -1,0 +1,14 @@
+# Installed by `npm install`
+node_modules/
+
+# Made by `npm run build`
+dist/
+
+# Fetched by `npm run setup`
+public/vendor/
+
+# Pictures and feeds of the browser checks
+downloads/
+
+.env*
+*.log

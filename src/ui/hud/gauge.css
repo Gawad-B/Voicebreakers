@@ -1,0 +1,43 @@
+.vb-gauge { bottom: 16px; width: 196px; height: 200px; }
+.vb-gauge.vb-left { left: 22px; }
+.vb-gauge.vb-right { right: 22px; }
+.vb-dial { position: absolute; bottom: 0; width: 150px; height: 150px; }
+.vb-right .vb-dial { right: 0; }
+.vb-dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.vb-seg { stroke: var(--ink); stroke-width: 4.5; }
+.vb-seg.vb-on { stroke: var(--paper); }
+.vb-face { fill: var(--ink); stroke: var(--brass); stroke-width: 3; }
+.vb-scale { fill: none; stroke: var(--brass); stroke-width: 1.5; }
+.vb-mark { stroke: var(--brass); stroke-width: 2; }
+.vb-zone { fill: none; stroke: var(--plum); stroke-width: 9; }
+.vb-full .vb-zone { stroke: var(--ember); }
+.vb-full .vb-face { stroke: var(--ember); stroke-width: 6; }
+.vb-needle { position: absolute; left: 73px; top: 30px; width: 4px; height: 45px; background: var(--paper); transform-origin: 2px 45px; }
+.vb-full .vb-needle { background: var(--ember); }
+.vb-pin { position: absolute; left: 67px; top: 67px; width: 16px; height: 16px; border-radius: 50%; background: var(--brass); }
+.vb-dial-value { position: absolute; left: 0; right: 0; top: 86px; text-align: center; font-size: 30px; font-weight: 700; }
+.vb-gauge .vb-prompt {
+  position: absolute; bottom: 162px; width: max-content; padding: 2px 14px 4px; font-size: 24px; font-weight: 700;
+  background: var(--ember); color: var(--ink); visibility: hidden;
+}
+.vb-right .vb-prompt { right: 0; }
+.vb-gauge.vb-full .vb-prompt { visibility: visible; animation: vb-ready 0.9s ease-in-out infinite alternate; }
+@keyframes vb-ready { to { transform: translateY(-5px); } }
+.vb-gauge .vb-special-label { position: absolute; bottom: 0; left: 118px; padding: 0 8px; font-size: 18px; background: var(--ink); color: var(--paper); opacity: 0.85; }
+.vb-right .vb-special-label { left: auto; right: 118px; }
+.vb-gauge .vb-special-label.vb-on { background: var(--paper); color: var(--ink); opacity: 1; }
+.vb-thermo { position: absolute; left: 162px; bottom: 32px; width: 24px; display: flex; flex-direction: column; align-items: center; }
+.vb-right .vb-thermo { left: auto; right: 162px; }
+.vb-thermo[hidden] { display: none; }
+.vb-tube { position: relative; width: 20px; height: 104px; background: var(--ink); border: 3px solid var(--brass); border-radius: 12px; overflow: hidden; }
+.vb-mercury { position: absolute; inset: 0; background: var(--red); transform: scaleY(0); transform-origin: bottom; }
+.vb-over .vb-mercury { background: var(--ember); }
+.vb-thermo span { margin-top: 3px; padding: 0 5px; font-size: 17px; background: var(--ink); }
+.vb-over span { background: var(--ember); color: var(--ink); }
+.vb-oil .vb-mercury { background: var(--brass); }
+.vb-dots { display: flex; flex-direction: column-reverse; gap: 3px; }
+.vb-dots[hidden], .vb-tube[hidden] { display: none; }
+.vb-dots i { display: block; width: 14px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--brass); }
+.vb-dots i.vb-on { background: var(--paper); }
+/* The time in which a blow is on the beat. */
+.vb-beat .vb-dots i { border-color: var(--ember); transform: scale(1.25); }

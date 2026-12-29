@@ -1,0 +1,32 @@
+.vb-moves { background: rgb(21 16 31 / 0.45); }
+.vb-moves .vb-moves-plate { left: 50%; top: 14px; width: 1232px; transform: translateX(-50%); padding: 14px 22px 18px; display: grid; gap: 10px; }
+.vb-moves-head { display: flex; gap: 10px; align-items: center; }
+.vb-moves-head .vb-banner { margin-left: auto; font-size: 26px; background: var(--dusk); }
+.vb .vb-moves-whose { padding-left: 12px; font-size: 20px; color: var(--brass); }
+.vb-moves-basics { padding: 3px 12px 5px; background: var(--paper); color: var(--ink); }
+.vb-move-keys { display: flex; justify-content: space-between; margin: 0; padding: 0 12px; list-style: none; font-size: 20px; }
+.vb-move-keys li { display: flex; align-items: center; gap: 6px; }
+.vb-move-pad { padding: 0 6px 2px; border: 2px solid var(--plum); }
+.vb-move-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.vb-move { display: grid; grid-template-columns: 250px 1fr 150px; align-items: center; gap: 12px; min-height: 64px; padding: 3px 12px; background: var(--dusk); border-left: 6px solid var(--brass); }
+.vb-move h3 { margin: 0; font-size: 26px; font-weight: 700; }
+.vb-move-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.vb-step { display: grid; justify-items: center; min-width: 44px; font-size: 19px; line-height: 1.1; }
+.vb-step kbd { justify-self: stretch; }
+.vb-step kbd, .vb-move-keys kbd { padding: 1px 8px; font-size: 19px; text-align: center; background: var(--paper); color: var(--ink); border: 2px solid var(--paper); }
+.vb .vb-step-heavy kbd { background: var(--brass); border-color: var(--brass); }
+.vb .vb-step-special kbd, .vb .vb-step-dash kbd, .vb .vb-step-guard kbd, .vb .vb-step-slip kbd, .vb .vb-step-jump kbd { background: var(--ink); color: var(--paper); }
+.vb-move-tags { display: grid; justify-items: end; gap: 3px; font-size: 19px; }
+.vb-move-tags span { padding: 0 8px 2px; background: var(--ink); border: 2px solid var(--brass); }
+.vb-move-tags .vb-hot { border-color: var(--ember); color: var(--ember); }
+.vb-moves-head.vb-compact .vb-btn { font-size: 20px; padding: 6px 18px 8px 10px; white-space: nowrap; }
+.vb-everybody { display: grid; gap: 10px; }
+.vb-move.vb-basic { grid-template-columns: 180px 430px 1fr; min-height: 70px; }
+.vb-basic-press { display: flex; align-items: center; gap: 12px; }
+.vb-basic-press .vb-move-steps { flex-wrap: nowrap; }
+.vb-basic-how { font-size: 19px; color: var(--brass); }
+.vb-basic-text { font-size: 20px; line-height: 1.15; }
+.vb-beats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; padding: 8px 14px 10px; background: var(--paper); color: var(--ink); }
+.vb-beats h3 { margin: 0; width: 100%; font-size: 26px; font-weight: 700; }
+.vb .vb-beats p { font-size: 22px; }
+.vb-moves-combos { display: grid; gap: 10px; }

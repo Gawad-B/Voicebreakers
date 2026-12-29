@@ -1,0 +1,44 @@
+.vb {
+  --ink: #15101f; --dusk: #2b2350; --plum: #8c3f6e; --ember: #f59a5b; --paper: #f6ebd3; --brass: #e0b04a;
+  --teal: #1f8a8c; --teal-dark: #0e4a52; --red: #d6402f; --red-dark: #8e2420;
+  --display: 'Dela Gothic One', sans-serif;
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; user-select: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-synthesis: none; font-size: 22px; line-height: 1.2; color: var(--paper);
+}
+.vb *, .vb *::before, .vb *::after { box-sizing: border-box; }
+.vb-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.vb [hidden] { display: none !important; }
+.vb h1, .vb h2, .vb p { margin: 0; }
+.vb h1, .vb h2 { font-family: var(--display); font-weight: 400; }
+.vb h2 { font-size: 32px; }
+/* Key caps in the display face: its round O cannot be taken for a zero. */
+.vb kbd { font-family: var(--display); font-weight: 400; }
+.vb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vb button { pointer-events: auto; font: inherit; }
+.vb-hud.vb-covered { visibility: hidden; }
+/* Removed outright: a full gauge's tag sets its own visibility and would show through. */
+.vb-hud.vb-covered .vb-gauge, .vb-stage:has(> .vb-cutins > .vb-cutin) .vb-gauge { display: none; }
+
+/* Stamped plate with a slanted end. */
+.vb-btn {
+  display: block; padding: 6px 30px 8px 20px; border: 0; border-left: 8px solid var(--brass); cursor: pointer;
+  font-size: 24px; font-weight: 700; text-align: left; color: var(--paper); background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: transform 0.12s;
+}
+.vb-btn.vb-big { font-size: 32px; padding-block: 10px 12px; }
+.vb-btn.vb-toggle[aria-pressed='true'] { background: var(--paper); color: var(--ink); border-left-color: var(--plum); }
+.vb-btn:hover { transform: translateX(4px); }
+.vb .vb-btn:focus { outline: none; background: var(--brass); color: var(--ink); border-left-color: var(--paper); transform: translateX(8px); box-shadow: inset 0 0 0 3px var(--ink); }
+
+.vb-plate { background: var(--ink); color: var(--paper); border-top: 6px solid var(--brass); padding: 18px 22px 22px; box-shadow: 10px 10px 0 rgb(21 16 31 / 0.45); }
+.vb-plate .vb-btn { background: var(--dusk); }
+.vb-banner { display: inline-block; padding: 4px 34px 6px 22px; background: var(--ink); border-bottom: 5px solid var(--brass); clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+
+.vb-stat { display: grid; grid-template-columns: 70px 1fr 66px; align-items: center; gap: 8px; font-size: 19px; }
+.vb-stat-track { display: block; height: 10px; background: var(--dusk); border: 1px solid var(--brass); overflow: hidden; }
+.vb-stat-fill { display: block; height: 100%; background: var(--brass); transform-origin: left; }
+.vb-stat-value { text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vb *, .vb *::before, .vb *::after { animation: none !important; transition-duration: 0s !important; }
+}
