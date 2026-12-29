@@ -14,7 +14,7 @@ const { FakeModel, models } = vi.hoisted(() => {
     readonly grammars: string[] = [];
     readonly KaldiRecognizer: new (rate: number, grammar: string) => unknown;
 
-    constructor() {
+    constructor(readonly url: string) {
       models.push(this);
       const { grammars } = this;
       this.KaldiRecognizer = class {
@@ -68,6 +68,8 @@ describe('loading the voice model', () => {
   it('keeps the worker until the end', async () => {
     const life = new AbortController();
     const { loading, model } = await start(life.signal);
+    // The library names its stored copy after this address.
+    expect(model.url).toBe('/vendor/models/vosk-ja.tar.gz');
     model.say('load', true);
     await loading;
     expect(model.worker.terminate).not.toHaveBeenCalled();
@@ -110,13 +112,44 @@ describe('loading the voice model', () => {
     });
   }
 
-  it('ends a worker that takes longer than 90 s', async () => {
-    const { loading, model } = await start();
-    await vi.advanceTimersByTimeAsync(89_000);
+  /** What the worker says while the model arrives. */
+  const bytes = (model: InstanceType<typeof FakeModel>, left: number) =>
+    model.worker.dispatchEvent(new MessageEvent('message', { data: { event: 'bytes', left } }));
+
+  async function endsAfter(ms: number, { loading, model }: Awaited<ReturnType<typeof start>>) {
+    await vi.advanceTimersByTimeAsync(ms - 1_000);
     expect(model.worker.terminate).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(1_000);
     await expect(loading).rejects.toThrow('timed out');
     expect(model.worker.terminate).toHaveBeenCalled();
+  }
+
+  it('ends a worker that says nothing for 90 s: a stored copy sends no bytes', async () => {
+    await endsAfter(90_000, await start());
+  });
+
+  // An error in a listener ends no test by itself, but the test run counts it as a failure.
+  it('passes over a message without data, which the library sends too', async () => {
+    const { loading, model } = await start();
+    for (const data of [undefined, null]) model.worker.dispatchEvent(new MessageEvent('message', { data }));
+    model.say('load', true);
+    await loading;
+  });
+
+  it('waits as long as bytes arrive, and ends the worker 60 s after they stop', async () => {
+    const started = await start();
+    for (let left = 10; left > 0; left--) {
+      await vi.advanceTimersByTimeAsync(50_000);
+      bytes(started.model, left);
+    }
+    await endsAfter(60_000, started);
+  });
+
+  it('gives the unpacking 90 s after the last byte', async () => {
+    const started = await start();
+    await vi.advanceTimersByTimeAsync(50_000);
+    bytes(started.model, 0);
+    await endsAfter(90_000, started);
   });
 
   it('ends the worker when the game lets go of it while it loads', async () => {

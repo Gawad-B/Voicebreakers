@@ -163,11 +163,11 @@ describe('the camera side', () => {
     expect(FakeWorker.made[1]!.frames).toBeGreaterThan(0);
   });
 
-  it('gives up on a worker that does not load in 30 s', async () => {
+  it('gives up on a worker that does not load in 180 s', async () => {
     FakeWorker.loads = false;
     const hands = new HandChannel();
     const prepared = hands.prepare(camera().device);
-    await seconds(29);
+    await seconds(179);
     expect(hands.status).toBe('loading');
     await seconds(1);
     await prepared;

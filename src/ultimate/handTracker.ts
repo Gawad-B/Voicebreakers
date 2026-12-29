@@ -18,7 +18,8 @@ export interface HandTracker {
 }
 
 export const READS_PER_SECOND = 12;
-const LOAD_TIMEOUT_MS = 30_000;
+/** Long, because the library does not say how far its 22 MB are, and on a slow connection the voice model arrives beside them. */
+const LOAD_TIMEOUT_MS = 180_000;
 /** 4 s of skipping for one unanswered frame. Counted in calls and not in time, so that a pause is not a wait. */
 const MAX_SKIPPED = 4 * READS_PER_SECOND;
 const MAX_MISSED = 10;

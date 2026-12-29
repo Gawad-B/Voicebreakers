@@ -4,7 +4,7 @@ An original anime-style 3D arena fighter that runs in your browser. You fire you
 
 ## Start
 
-You need Node 22, and the programs `unzip` and `tar`. In the project folder:
+You need Node 22 (22.12 or a newer 22) and the program `tar`. In the project folder:
 
 ```sh
 npm install
@@ -193,7 +193,7 @@ The browser keeps your choices for next time.
 
 ## Privacy
 
-Your pictures and your voice are read inside the page, on this laptop. The game never saves them and never sends them anywhere. While it runs, the game loads no file from the internet.
+Your pictures and your voice are read inside the page, on this laptop. The game never saves them and never sends them anywhere. While it runs, the game connects only to the address you opened it from.
 
 - **When the camera and microphone come on:** they are off when the page opens, and also after a reload. They come on when you start the first fight, or when you press the button for it on the Practice screen. The browser asks you first, and it may remember your answer.
 - **How they go off:** close or reload the page. Until then both stay switched on, so the camera light stays on. They also go off if the game stops with an error screen. If the camera sends no pictures at all for about 4 seconds, the game switches it off until you press Retry. The same goes for a microphone that sends nothing, not even silence, while the game is listening.
@@ -207,6 +207,16 @@ Your pictures and your voice are read inside the page, on this laptop. The game 
 - **Camera or microphone refused:** in Chromium, click the icon left of the address. Open the site settings, set Camera and Microphone to Allow, and reload the page. The game still plays without them, and U still gives the weaker ultimate.
 - **The camera or mic is "Not working":** press Retry on the Practice screen. That starts it again. If it does not help, close other programs that use the camera or mic, such as a video call, and press Retry once more.
 - **Port 5173 is in use:** `npm start` stops instead of picking another port. Close the other program using the port (often an older copy of the game) and try again.
+
+## Host it on Cloudflare Pages
+
+Connect the repository and set:
+
+- **Production branch:** `main`
+- **Build command:** `npm run setup && npm run build`
+- **Build output directory:** `dist`
+
+Cloudflare Pages refuses a file over 25 MiB, and the voice model is larger. So `npm run setup` cuts it into parts, and the game joins them again while it loads. On a first visit the browser downloads about 52 MB for the voice; after that it keeps its own copy. `.node-version` chooses Node 22, and `public/_headers` sets the same connection rules as `npm start`.
 
 ## For development
 

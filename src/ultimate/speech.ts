@@ -3,6 +3,7 @@ import type { Model } from 'vosk-browser';
 import type { Heard } from './rules';
 import type { FighterId } from '../core/types';
 import { PHRASES } from './phrases';
+import { MODEL_URL, readingParts, type BytesMessage } from './voiceParts';
 
 export interface SpeechSession {
   /** `samples` are -1..1. */
@@ -18,7 +19,10 @@ export interface Speech {
   dispose(): void;
 }
 
-const LOAD_TIMEOUT_MS = 90_000;
+/** Counted anew whenever bytes arrive, so a slow connection may take as long as it needs. */
+const STALL_MS = 60_000;
+/** After the last byte the worker unpacks, stores and builds the model, and says nothing until it is done. */
+const UNPACK_MS = 90_000;
 
 /**
  * What else the model may hear. Without `[unk]` it must choose, and everyday words catch what is not the shout;
@@ -29,7 +33,13 @@ const FILLERS = ['はい', 'いいえ', 'ちょっと', '何', 'これ', 'それ
 
 function loaded(model: Model, worker: Worker, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('voice model timed out')), LOAD_TIMEOUT_MS);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const wait = (ms: number) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => reject(new Error('voice model timed out')), ms);
+    };
+    // A copy the browser has stored sends no bytes at all.
+    wait(UNPACK_MS);
     const settle = (ok: boolean) => {
       clearTimeout(timer);
       if (ok) resolve();
@@ -38,6 +48,10 @@ function loaded(model: Model, worker: Worker, signal: AbortSignal): Promise<void
     model.on('load', (m) => settle(m.event === 'load' && m.result));
     model.on('error', () => settle(false));
     worker.addEventListener('error', () => settle(false));
+    worker.addEventListener('message', ({ data }: MessageEvent<Partial<BytesMessage> | undefined>) => {
+      // The library also sends messages without data.
+      if (data?.left !== undefined) wait(data.left > 0 ? STALL_MS : UNPACK_MS);
+    });
     signal.addEventListener('abort', () => settle(false));
   });
 }
@@ -48,7 +62,7 @@ export async function loadSpeech(signal: AbortSignal): Promise<Speech> {
   const module: typeof import('vosk-browser') & { default?: typeof import('vosk-browser') } = await import('vosk-browser');
   signal.throwIfAborted();
   const lib = module.default ?? module;
-  const model = new lib.Model('/vendor/models/vosk-ja.tar.gz');
+  const { made: model, release } = readingParts(() => new lib.Model(MODEL_URL));
   // The library's own terminate() only asks the worker to stop, and one without a finished model never does.
   const worker: Worker = model['worker'];
   const dispose = () => worker.terminate();
@@ -58,6 +72,8 @@ export async function loadSpeech(signal: AbortSignal): Promise<Speech> {
   } catch (error) {
     dispose();
     throw error;
+  } finally {
+    release();
   }
   return {
     open(fighter, sampleRate, onHeard, onError) {
